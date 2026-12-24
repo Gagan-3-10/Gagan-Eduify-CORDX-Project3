@@ -1,0 +1,142 @@
+[
+  {
+    "id": "common-errors",
+    "topic": "Debugging and Best Practices",
+    "title": "Common Python Errors Explained",
+    "questions": [
+      "What do common Python errors mean?",
+      "What is a TypeError, NameError or IndexError?",
+      "How do I read a traceback?"
+    ],
+    "keywords": [
+      "NameError",
+      "TypeError",
+      "IndexError",
+      "KeyError",
+      "ValueError",
+      "AttributeError",
+      "traceback",
+      "error message"
+    ],
+    "level": "beginner",
+    "answer": "**Reading a traceback:** read from the **bottom**. The last line is the error type and message; the line above it points to where it happened.\n\n| Error | Meaning | Typical fix |\n|---|---|---|\n| `SyntaxError` | Code isn't valid Python | Missing `:`, bracket or quote |\n| `IndentationError` | Wrong indentation | Use 4 spaces consistently |\n| `NameError` | Name not defined | Typo, or used before assigning/importing |\n| `TypeError` | Wrong type for an operation | `\"5\" + 5` -> convert with `int()` or `str()` |\n| `ValueError` | Right type, bad value | `int(\"abc\")`: validate input |\n| `IndexError` | List index out of range | Check `len(list)` |\n| `KeyError` | Dict key missing | Use `.get()` or check `in` |\n| `AttributeError` | Object has no such attribute | Check the type (often `None`) |\n| `ZeroDivisionError` | Divide by zero | Check the divisor |\n| `FileNotFoundError` | Wrong path | Check path and working directory |\n| `ImportError` / `ModuleNotFoundError` | Module missing | `pip install` it in the active environment |\n\nTo get a precise diagnosis, paste your code and the full error message."
+  },
+  {
+    "id": "debugging-tools",
+    "topic": "Debugging and Best Practices",
+    "title": "Debugging Tools and Techniques",
+    "questions": [
+      "How do I debug Python code?",
+      "How do I use pdb or breakpoint?",
+      "How do I use logging instead of print?"
+    ],
+    "keywords": [
+      "debug",
+      "pdb",
+      "breakpoint",
+      "logging",
+      "debugger",
+      "print debugging",
+      "vs code debugger"
+    ],
+    "level": "beginner",
+    "answer": "**1. Print / log values**\n```python\nimport logging\nlogging.basicConfig(level=logging.DEBUG)\nlogging.debug(\"x=%s\", x)\n```\n`logging` beats `print` because levels can be switched off and messages go to files.\n\n**2. Built-in debugger:** add `breakpoint()` where you want to stop. Useful commands: `n` next line, `s` step into, `c` continue, `p var` print, `l` list code, `q` quit.\n\n**3. VS Code debugger:** click left of a line number to set a breakpoint, press **F5**, then step with F10 / F11 and inspect the Variables panel.\n\n**4. Isolate:** shrink the code until the bug remains, then fix that small case.\n**5. Write a test** that fails, fix the bug, and keep the test."
+  },
+  {
+    "id": "mutable-default-bug",
+    "topic": "Debugging and Best Practices",
+    "title": "Mutable Default Argument Bug",
+    "questions": [
+      "Why does my function remember values between calls?",
+      "What is the mutable default argument problem?",
+      "Why is my list default argument shared?"
+    ],
+    "keywords": [
+      "mutable default",
+      "default argument",
+      "def f(x=[])",
+      "list default"
+    ],
+    "level": "beginner",
+    "answer": "**The bug:** default values are created *once*, when the function is defined, not on every call.\n\n```python\ndef add_item(item, bucket=[]):      # BUG\n    bucket.append(item)\n    return bucket\n\nprint(add_item(1))\nprint(add_item(2))                  # surprise!\n```\n**Output**\n```text\n[1]\n[1, 2]\n```\n**Fix:** use `None` and create the list inside.\n```python\ndef add_item(item, bucket=None):\n    if bucket is None:\n        bucket = []\n    bucket.append(item)\n    return bucket\n```\nSame rule for `{}` and `set()`."
+  },
+  {
+    "id": "indentation-errors",
+    "topic": "Debugging and Best Practices",
+    "title": "IndentationError and Syntax Problems",
+    "questions": [
+      "Why am I getting IndentationError?",
+      "How do I fix unexpected indent?",
+      "Why does Python say expected an indented block?"
+    ],
+    "keywords": [
+      "IndentationError",
+      "unexpected indent",
+      "expected an indented block",
+      "unindent does not match",
+      "tabs and spaces"
+    ],
+    "level": "beginner",
+    "answer": "Python uses indentation to define blocks, so it must be consistent.\n\n**Common causes and fixes**\n- *expected an indented block:* the line after `if`, `for`, `def`, `class`, `try`... must be indented. Use `pass` for an empty block.\n- *unexpected indent:* a line is indented more than the code before it.\n- *unindent does not match any outer indentation level:* mixed tabs and spaces or uneven spaces.\n\n```python\ndef hello():\n    print(\"hi\")      # 4 spaces: correct\n```\nIn VS Code: set \"Insert Spaces\", 4 spaces, and run **Convert Indentation to Spaces** from the command palette. Turn on \"Render Whitespace\" to see tabs."
+  },
+  {
+    "id": "module-not-found",
+    "topic": "Debugging and Best Practices",
+    "title": "ModuleNotFoundError",
+    "questions": [
+      "Why do I get ModuleNotFoundError?",
+      "No module named error in Python",
+      "pip installed but import still fails"
+    ],
+    "keywords": [
+      "ModuleNotFoundError",
+      "No module named",
+      "pip install not working",
+      "ImportError",
+      "wrong interpreter"
+    ],
+    "level": "beginner",
+    "answer": "**Meaning:** Python can't find the module in the interpreter that is running your script.\n\n**Fix checklist**\n1. Install it: `pip install <package>` (the import name can differ, e.g. `pip install scikit-learn` -> `import sklearn`).\n2. Make sure the **same** interpreter is used. Use `python -m pip install <package>` instead of plain `pip`.\n3. Activate your virtual environment first (`.venv\\Scripts\\activate` or `source .venv/bin/activate`).\n4. In VS Code choose the interpreter: **Ctrl+Shift+P -> Python: Select Interpreter**.\n5. Don't name your own file after a library (a file called `random.py` or `requests.py` hides the real one).\n6. Check the spelling and capitalisation."
+  },
+  {
+    "id": "pep8-best-practices",
+    "topic": "Debugging and Best Practices",
+    "title": "Best Practices and Code Optimization",
+    "questions": [
+      "How can I write better Python code?",
+      "What is PEP 8?",
+      "How do I optimize Python code?"
+    ],
+    "keywords": [
+      "pep8",
+      "best practices",
+      "optimization",
+      "clean code",
+      "performance",
+      "pythonic",
+      "code quality"
+    ],
+    "level": "intermediate",
+    "answer": "**Readability (PEP 8)**\n- `snake_case` for variables and functions, `PascalCase` for classes, `UPPER_CASE` for constants\n- 4-space indentation, lines under about 88 characters\n- Meaningful names; docstrings for public functions\n- Auto-format with `black`, lint with `ruff` or `flake8`\n\n**Pythonic habits**\n- Loop over items, not indexes: `for x in items` / `enumerate(items)`\n- Use `with` for files, comprehensions for simple transforms, `f-strings` for text\n- Compare to `None` with `is`; never use bare `except:`; avoid mutable default arguments\n\n**Performance**\n- Measure first (`timeit`, `cProfile`), then optimise the real bottleneck\n- Use the right data structure: `set` / `dict` lookups are O(1), `list` lookups are O(n)\n- Build strings with `\"\".join(parts)`, not `+=` in a loop\n- Use generators for big data and `functools.lru_cache` for repeated calculations\n- For heavy numeric work use NumPy instead of Python loops"
+  },
+  {
+    "id": "debug-my-code",
+    "topic": "Debugging and Best Practices",
+    "title": "Debug My Python Code",
+    "questions": [
+      "Debug my Python code",
+      "Help me fix my code",
+      "Find the error in this Python code",
+      "My code is not working"
+    ],
+    "keywords": [
+      "debug my code",
+      "fix my code",
+      "find the error",
+      "code not working",
+      "find the bug"
+    ],
+    "level": "beginner",
+    "answer": "Paste your code in your next message and I'll check it. For the best result include:\n\n1. **The code**, ideally in a ```python block\n2. **The full error message** (the whole traceback), if there is one\n3. **What you expected** and **what actually happened**\n\n**What I check without an AI model connected:** syntax errors (with the line and a likely cause), undefined names and typos, mutable default arguments, bare `except`, `== None`, misuse of `is`, unused imports, and files opened without `with`. CORDX never runs your code.\n\nWith an AI model connected (see the README), I can also trace logic errors, predict output and rewrite the code with an explanation."
+  }
+]

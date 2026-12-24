@@ -1,0 +1,174 @@
+[
+  {
+    "id": "decorators",
+    "topic": "Advanced Python",
+    "title": "Decorators",
+    "questions": [
+      "What are Python decorators?",
+      "Explain Python decorators",
+      "How do I write a decorator?"
+    ],
+    "keywords": [
+      "decorator",
+      "@",
+      "wrapper function",
+      "functools.wraps"
+    ],
+    "level": "intermediate",
+    "answer": "**Definition:** A decorator is a function that takes another function and returns an improved version of it, without changing the original code. The `@name` line above a function is shorthand for `func = name(func)`.\n\n```python\nimport functools, time\n\ndef timer(func):\n    @functools.wraps(func)            # keeps the original name and docstring\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = func(*args, **kwargs)\n        print(f\"{func.__name__} took {time.perf_counter() - start:.4f}s\")\n        return result\n    return wrapper\n\n@timer\ndef add(a, b):\n    return a + b\n\nprint(add(2, 3))\n```\n**Output** (time varies)\n```text\nadd took 0.0000s\n5\n```\n**Real-world use:** logging, timing, access control (`@login_required` in Flask), caching (`@functools.lru_cache`), retries."
+  },
+  {
+    "id": "generators",
+    "topic": "Advanced Python",
+    "title": "Generators",
+    "questions": [
+      "What is a generator in Python?",
+      "Explain yield",
+      "Generator vs list"
+    ],
+    "keywords": [
+      "generator",
+      "yield",
+      "lazy evaluation",
+      "generator expression"
+    ],
+    "level": "intermediate",
+    "answer": "**Definition:** A generator is a function that uses `yield` to produce values one at a time, pausing between them. It doesn't build the whole result in memory.\n\n```python\ndef countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nfor x in countdown(3):\n    print(x)\n\nsquares = (n * n for n in range(1_000_000))   # generator expression\nprint(next(squares), next(squares), next(squares))\n```\n**Output**\n```text\n3\n2\n1\n0 1 4\n```\n**Why use them:** huge or endless data (reading big files, streams) with tiny memory use. A generator can only be consumed once."
+  },
+  {
+    "id": "iterators",
+    "topic": "Advanced Python",
+    "title": "Iterators and Iterables",
+    "questions": [
+      "What is an iterator in Python?",
+      "Difference between iterator and iterable",
+      "How do __iter__ and __next__ work?"
+    ],
+    "keywords": [
+      "iterator",
+      "iterable",
+      "__iter__",
+      "__next__",
+      "StopIteration"
+    ],
+    "level": "intermediate",
+    "answer": "**Definition:** An *iterable* can be looped over (it has `__iter__`). An *iterator* produces the next value on demand (it has `__next__`) and raises `StopIteration` when finished.\n\n```python\nnums = [10, 20]\nit = iter(nums)\nprint(next(it), next(it))\n# next(it)  -> StopIteration\n\nclass Count:\n    def __init__(self, stop): self.i, self.stop = 0, stop\n    def __iter__(self): return self\n    def __next__(self):\n        if self.i >= self.stop:\n            raise StopIteration\n        self.i += 1\n        return self.i\n\nprint(list(Count(3)))\n```\n**Output**\n```text\n10 20\n[1, 2, 3]\n```\nA `for` loop calls `iter()` once, then `next()` repeatedly. Generators are the easy way to write iterators."
+  },
+  {
+    "id": "async-await",
+    "topic": "Advanced Python",
+    "title": "Asynchronous Programming (asyncio)",
+    "questions": [
+      "Explain asynchronous programming",
+      "What is async await in Python?",
+      "How does asyncio work?"
+    ],
+    "keywords": [
+      "asyncio",
+      "async",
+      "await",
+      "coroutine",
+      "event loop",
+      "asynchronous"
+    ],
+    "level": "advanced",
+    "answer": "**Definition:** Asynchronous code lets one thread switch to other tasks while it waits (for network, disk, timers). It is ideal for many I/O-bound tasks.\n\n```python\nimport asyncio\n\nasync def fetch(name, delay):\n    await asyncio.sleep(delay)      # pretend network call\n    return f\"{name} done\"\n\nasync def main():\n    results = await asyncio.gather(fetch(\"A\", 1), fetch(\"B\", 1), fetch(\"C\", 1))\n    print(results)\n\nasyncio.run(main())\n```\n**Output** (takes about 1 second, not 3)\n```text\n['A done', 'B done', 'C done']\n```\n- `async def` creates a coroutine; `await` pauses it until a result is ready.\n- Use `asyncio` for I/O (web requests, databases). For CPU-heavy work use multiprocessing.\n- Never call blocking functions like `time.sleep()` inside async code."
+  },
+  {
+    "id": "threading-multiprocessing",
+    "topic": "Advanced Python",
+    "title": "Multithreading vs Multiprocessing and the GIL",
+    "questions": [
+      "What is the difference between multithreading and multiprocessing?",
+      "What is the GIL in Python?",
+      "When should I use threads or processes?"
+    ],
+    "keywords": [
+      "multithreading",
+      "multiprocessing",
+      "GIL",
+      "global interpreter lock",
+      "threading",
+      "concurrent.futures"
+    ],
+    "level": "advanced",
+    "answer": "**GIL (Global Interpreter Lock):** in standard CPython only one thread runs Python bytecode at a time.\n\n| | Threads (`threading`) | Processes (`multiprocessing`) |\n|---|---|---|\n| Memory | Shared | Separate per process |\n| Affected by GIL | Yes | No (each has its own) |\n| Best for | I/O-bound work (network, files) | CPU-bound work (math, image processing) |\n| Overhead | Low | Higher |\n\n```python\nfrom concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor\n\ndef work(n):\n    return n * n\n\nif __name__ == \"__main__\":\n    with ThreadPoolExecutor() as pool:       # I/O-bound\n        print(list(pool.map(work, range(4))))\n    with ProcessPoolExecutor() as pool:      # CPU-bound\n        print(list(pool.map(work, range(4))))\n```\n**Output**\n```text\n[0, 1, 4, 9]\n[0, 1, 4, 9]\n```\nRule of thumb: waiting on something? Use threads or `asyncio`. Crunching numbers? Use processes."
+  },
+  {
+    "id": "memory-management",
+    "topic": "Advanced Python",
+    "title": "Python Memory Management",
+    "questions": [
+      "Explain Python memory management",
+      "How does garbage collection work in Python?",
+      "What is reference counting?"
+    ],
+    "keywords": [
+      "memory management",
+      "garbage collection",
+      "reference counting",
+      "gc module",
+      "sys.getrefcount"
+    ],
+    "level": "advanced",
+    "answer": "**Definition:** Python manages memory automatically using a private heap, reference counting and a cyclic garbage collector.\n\n**How it works**\n1. Every object keeps a count of how many names refer to it.\n2. When the count reaches 0, the memory is freed immediately.\n3. Objects that reference each other in a cycle can't reach 0, so the `gc` module periodically finds and frees them.\n4. Small objects are served from pools (`pymalloc`) for speed. Small ints and some strings are cached and reused.\n\n```python\nimport sys, gc\na = [1, 2, 3]\nb = a                       # second reference\nprint(sys.getrefcount(a))   # 3 (a, b and the call argument)\ndel b\nprint(gc.collect() >= 0)    # force a collection\n```\n**Tips:** use generators for big data, `__slots__` for many small objects, and `weakref` for caches that shouldn't keep objects alive."
+  },
+  {
+    "id": "context-managers",
+    "topic": "Advanced Python",
+    "title": "Context Managers (with statement)",
+    "questions": [
+      "What is a context manager?",
+      "How does the with statement work?",
+      "How do I create a context manager?"
+    ],
+    "keywords": [
+      "context manager",
+      "with statement",
+      "__enter__",
+      "__exit__",
+      "contextlib"
+    ],
+    "level": "intermediate",
+    "answer": "**Definition:** A context manager sets something up, then guarantees cleanup, even if an error occurs. You use it with `with`.\n\n```python\nfrom contextlib import contextmanager\n\n@contextmanager\ndef opened(label):\n    print(\"start\", label)\n    try:\n        yield label\n    finally:\n        print(\"cleanup\", label)\n\nwith opened(\"db\") as name:\n    print(\"working with\", name)\n```\n**Output**\n```text\nstart db\nworking with db\ncleanup db\n```\nClass-based version: define `__enter__` and `__exit__`. Typical uses: files, locks, database transactions, temporary settings."
+  },
+  {
+    "id": "closures-scope",
+    "topic": "Advanced Python",
+    "title": "Scope and Closures (LEGB)",
+    "questions": [
+      "What is a closure in Python?",
+      "Explain variable scope",
+      "What is the LEGB rule?"
+    ],
+    "keywords": [
+      "closure",
+      "scope",
+      "LEGB",
+      "global",
+      "nonlocal",
+      "local variable"
+    ],
+    "level": "intermediate",
+    "answer": "**LEGB rule:** Python looks up a name in this order: **L**ocal, **E**nclosing function, **G**lobal, **B**uilt-in.\n\n**Closure:** an inner function that remembers variables from the function that created it.\n\n```python\ndef make_counter():\n    count = 0\n    def inc():\n        nonlocal count      # modify the enclosing variable\n        count += 1\n        return count\n    return inc\n\nc = make_counter()\nprint(c(), c(), c())\n```\n**Output**\n```text\n1 2 3\n```\nUse `global` to change a module-level variable inside a function and `nonlocal` for an enclosing function's variable. Prefer passing values and returning results."
+  },
+  {
+    "id": "type-hints",
+    "topic": "Advanced Python",
+    "title": "Type Hints",
+    "questions": [
+      "What are type hints in Python?",
+      "How do I use typing?",
+      "Does Python enforce type hints?"
+    ],
+    "keywords": [
+      "type hints",
+      "typing module",
+      "annotations",
+      "mypy",
+      "Optional"
+    ],
+    "level": "intermediate",
+    "answer": "**Definition:** Type hints document the expected types of variables, parameters and return values.\n\n```python\nfrom typing import Optional\n\ndef find_user(user_id: int) -> Optional[str]:\n    users = {1: \"Asha\"}\n    return users.get(user_id)\n\nnames: list[str] = [\"a\", \"b\"]\n```\nPython does **not** enforce hints at runtime. They help editors (autocomplete), readers, and tools like `mypy` or `pyright` catch bugs before you run the code."
+  }
+]

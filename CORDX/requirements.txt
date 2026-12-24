@@ -1,0 +1,7 @@
+Flask>=3.0
+python-dotenv>=1.0
+requests>=2.31
+
+# Optional: better semantic search with neural sentence embeddings (large download).
+# Uncomment, run "pip install -r requirements.txt" again, and set EMBEDDING_BACKEND=auto in .env
+# sentence-transformers>=3.0

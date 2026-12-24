@@ -1,0 +1,199 @@
+[
+  {
+    "id": "numpy-vs-pandas",
+    "topic": "Libraries and Frameworks",
+    "title": "NumPy vs Pandas",
+    "questions": [
+      "Explain the difference between NumPy and Pandas",
+      "NumPy vs Pandas",
+      "When should I use NumPy or Pandas?"
+    ],
+    "keywords": [
+      "numpy pandas difference",
+      "numpy vs pandas",
+      "array vs dataframe"
+    ],
+    "level": "intermediate",
+    "answer": "| | NumPy | Pandas |\n|---|---|---|\n| Core object | `ndarray` (n-dimensional array) | `Series` and `DataFrame` (labelled table) |\n| Data | One type per array (numbers) | Mixed types per column, missing values |\n| Strength | Fast math on large numeric arrays | Cleaning, filtering, grouping, joining tabular data |\n| Index | Positions only | Labelled rows and columns |\n| Built on | C | NumPy |\n\n```python\nimport numpy as np, pandas as pd\narr = np.array([1, 2, 3])\nprint(arr * 2)\ndf = pd.DataFrame({\"name\": [\"A\", \"B\"], \"score\": [80, 90]})\nprint(df[df[\"score\"] > 85])\n```\n**Output**\n```text\n[2 4 6]\n  name  score\n1    B     90\n```\nUse **NumPy** for numerical computing and **Pandas** for real-world, table-like datasets. They are usually used together."
+  },
+  {
+    "id": "numpy-basics",
+    "topic": "Libraries and Frameworks",
+    "title": "NumPy Basics",
+    "questions": [
+      "What is NumPy?",
+      "How do I use NumPy arrays?",
+      "Explain NumPy broadcasting"
+    ],
+    "keywords": [
+      "numpy",
+      "ndarray",
+      "broadcasting",
+      "np.array",
+      "vectorization"
+    ],
+    "level": "intermediate",
+    "answer": "**Definition:** NumPy provides fast multi-dimensional arrays and vectorised math (no Python loops needed).\n\n```python\nimport numpy as np\na = np.array([[1, 2, 3], [4, 5, 6]])\nprint(a.shape, a.mean(), a.sum(axis=0))\nprint(a * 10)                    # applies to every element\nprint(a + np.array([1, 0, 1]))   # broadcasting: row is added to each row\nprint(np.arange(0, 1, 0.25))\n```\n**Output**\n```text\n(2, 3) 3.5 [5 7 9]\n[[10 20 30]\n [40 50 60]]\n[[2 2 4]\n [5 5 7]]\n[0.   0.25 0.5  0.75]\n```\n**Broadcasting** stretches smaller arrays to match larger ones so you can combine different shapes."
+  },
+  {
+    "id": "pandas-basics",
+    "topic": "Libraries and Frameworks",
+    "title": "Pandas Basics",
+    "questions": [
+      "What is Pandas?",
+      "How do I use a Pandas DataFrame?",
+      "How do I read a CSV with Pandas?"
+    ],
+    "keywords": [
+      "pandas",
+      "dataframe",
+      "read_csv",
+      "groupby",
+      "series",
+      "pd."
+    ],
+    "level": "intermediate",
+    "answer": "**Definition:** Pandas is the main Python library for working with tabular data.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"city\": [\"Pune\", \"Pune\", \"Delhi\"], \"sales\": [10, 20, 5]})\nprint(df.head())\nprint(df[\"sales\"].sum())\nprint(df.groupby(\"city\")[\"sales\"].sum())\ndf[\"double\"] = df[\"sales\"] * 2\n# df = pd.read_csv(\"data.csv\"); df.to_csv(\"out.csv\", index=False)\n```\n**Output**\n```text\n    city  sales\n0   Pune     10\n1   Pune     20\n2  Delhi      5\n35\ncity\nDelhi     5\nPune     30\nName: sales, dtype: int64\n```\nUseful: `df.info()`, `df.describe()`, `df.dropna()`, `df.merge()`, `df.sort_values()`, `df.loc[]` (by label) and `df.iloc[]` (by position)."
+  },
+  {
+    "id": "matplotlib",
+    "topic": "Libraries and Frameworks",
+    "title": "Matplotlib",
+    "questions": [
+      "How do I plot a graph in Python?",
+      "What is Matplotlib?",
+      "How do I make a bar chart?"
+    ],
+    "keywords": [
+      "matplotlib",
+      "plt.plot",
+      "pyplot",
+      "chart",
+      "graph",
+      "visualization"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** Matplotlib is the standard Python library for charts.\n\n```python\nimport matplotlib.pyplot as plt\nx = [1, 2, 3, 4]\ny = [1, 4, 9, 16]\n\nfig, ax = plt.subplots()\nax.plot(x, y, marker=\"o\", label=\"squares\")\nax.set_title(\"Squares\")\nax.set_xlabel(\"n\")\nax.set_ylabel(\"n squared\")\nax.legend()\nplt.show()                 # or fig.savefig(\"chart.png\")\n```\nOther charts: `ax.bar()`, `ax.hist()`, `ax.scatter()`, `ax.pie()`. For quick statistical plots, look at Seaborn; for interactive ones, Plotly."
+  },
+  {
+    "id": "web-frameworks",
+    "topic": "Libraries and Frameworks",
+    "title": "Flask vs Django vs FastAPI",
+    "questions": [
+      "Explain Flask, Django and FastAPI",
+      "Which Python web framework should I use?",
+      "Flask vs Django"
+    ],
+    "keywords": [
+      "flask",
+      "django",
+      "fastapi",
+      "web framework",
+      "web development"
+    ],
+    "level": "intermediate",
+    "answer": "| | Flask | Django | FastAPI |\n|---|---|---|---|\n| Style | Micro-framework, minimal | \"Batteries included\" | Modern, async, API-first |\n| Includes | Routing, templates | ORM, admin, auth, forms | Validation, auto docs |\n| Best for | Small apps, learning, custom stacks | Large sites, CMS, e-commerce | High-performance REST APIs |\n\n**Flask**\n```python\nfrom flask import Flask, jsonify\napp = Flask(__name__)\n\n@app.get(\"/hello\")\ndef hello():\n    return jsonify(message=\"Hello\")\n\n# flask --app app run\n```\n**FastAPI**\n```python\nfrom fastapi import FastAPI\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\ndef read_item(item_id: int):\n    return {\"id\": item_id}\n\n# uvicorn main:app --reload   (docs at /docs)\n```\nPick Django for a full product, FastAPI for APIs, Flask for flexibility and small projects."
+  },
+  {
+    "id": "rest-api-requests",
+    "topic": "Libraries and Frameworks",
+    "title": "REST API Integration with requests",
+    "questions": [
+      "Explain REST API integration using Python",
+      "How do I call an API in Python?",
+      "How do I use the requests library?"
+    ],
+    "keywords": [
+      "rest api",
+      "requests library",
+      "api",
+      "http request",
+      "json response",
+      "get post"
+    ],
+    "level": "intermediate",
+    "answer": "**Definition:** A REST API lets programs exchange data over HTTP. In Python you call one with the `requests` library (`pip install requests`).\n\n```python\nimport requests\n\nurl = \"https://api.github.com/repos/python/cpython\"\ntry:\n    resp = requests.get(url, headers={\"Accept\": \"application/json\"}, timeout=10)\n    resp.raise_for_status()                # raises on 4xx / 5xx\n    data = resp.json()\n    print(data[\"full_name\"], data[\"language\"])\nexcept requests.RequestException as err:\n    print(\"Request failed:\", err)\n\n# sending data\n# requests.post(url, json={\"name\": \"Asha\"}, timeout=10)\n```\n**Output** (live data)\n```text\npython/cpython Python\n```\n**Good practice:** always set `timeout`, check the status code, handle errors, keep API keys in environment variables (never in code), and respect rate limits."
+  },
+  {
+    "id": "database-sqlite",
+    "topic": "Libraries and Frameworks",
+    "title": "Database Connectivity (SQLite)",
+    "questions": [
+      "How do I connect Python to a database?",
+      "How do I use SQLite in Python?",
+      "What is SQL injection and how do I avoid it?"
+    ],
+    "keywords": [
+      "sqlite3",
+      "database",
+      "sql",
+      "cursor",
+      "execute",
+      "mysql",
+      "postgresql"
+    ],
+    "level": "intermediate",
+    "answer": "**Definition:** Python's built-in `sqlite3` module talks to a file-based SQL database. Other databases use drivers such as `psycopg2` (PostgreSQL) or `mysql-connector-python`, and the same pattern.\n\n```python\nimport sqlite3\n\nwith sqlite3.connect(\"app.db\") as conn:\n    conn.execute(\"CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT)\")\n    conn.execute(\"INSERT INTO users (name) VALUES (?)\", (\"Asha\",))   # placeholder\n    for row in conn.execute(\"SELECT id, name FROM users\"):\n        print(row)\n```\n**Output**\n```text\n(1, 'Asha')\n```\n**Security:** always pass values with `?` placeholders. Never build SQL with f-strings. That prevents SQL injection. For larger apps consider an ORM such as SQLAlchemy."
+  },
+  {
+    "id": "testing-pytest",
+    "topic": "Libraries and Frameworks",
+    "title": "Testing with pytest and unittest",
+    "questions": [
+      "How do I test Python code?",
+      "What is pytest?",
+      "How do I write unit tests?"
+    ],
+    "keywords": [
+      "pytest",
+      "unittest",
+      "unit test",
+      "testing",
+      "assert",
+      "fixtures"
+    ],
+    "level": "intermediate",
+    "answer": "**Definition:** Automated tests check that your code keeps working as you change it.\n\n```python\n# calc.py\ndef add(a, b):\n    return a + b\n\n# test_calc.py\nimport pytest\nfrom calc import add\n\ndef test_add():\n    assert add(2, 3) == 5\n\n@pytest.mark.parametrize(\"a,b,expected\", [(0, 0, 0), (-1, 1, 0)])\ndef test_add_cases(a, b, expected):\n    assert add(a, b) == expected\n\ndef test_error():\n    with pytest.raises(TypeError):\n        add(\"a\", 1)\n```\nRun with `pip install pytest` then `pytest -v`. Files named `test_*.py` and functions named `test_*` are found automatically. `unittest` is the built-in alternative."
+  },
+  {
+    "id": "automation-scripting",
+    "topic": "Libraries and Frameworks",
+    "title": "Automation and Scripting",
+    "questions": [
+      "How do I automate tasks with Python?",
+      "What is Python scripting?",
+      "How do I rename or move many files with Python?"
+    ],
+    "keywords": [
+      "automation",
+      "scripting",
+      "os module",
+      "pathlib",
+      "shutil",
+      "schedule",
+      "selenium",
+      "subprocess"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** Python is popular for automating repetitive work: files, spreadsheets, e-mails, web pages, system commands.\n\n```python\nfrom pathlib import Path\nimport shutil\n\ndownloads = Path.home() / \"Downloads\"\nfor file in downloads.glob(\"*.pdf\"):\n    target = downloads / \"PDFs\"\n    target.mkdir(exist_ok=True)\n    shutil.move(str(file), target / file.name)\n```\n**Handy tools**\n- `pathlib`, `shutil`, `os`: files and folders\n- `subprocess`: run system commands\n- `openpyxl` / `pandas`: Excel and CSV\n- `smtplib`: send e-mail\n- `requests` + `BeautifulSoup`: scrape websites\n- `selenium` / `playwright`: control a browser\n- `schedule` or cron / Task Scheduler: run on a timer"
+  },
+  {
+    "id": "libraries-overview",
+    "topic": "Libraries and Frameworks",
+    "title": "Popular Python Libraries",
+    "questions": [
+      "Explain Python libraries",
+      "What are the most popular Python libraries?",
+      "Which Python library should I use for...?"
+    ],
+    "keywords": [
+      "python libraries",
+      "libraries",
+      "standard library",
+      "pip packages",
+      "popular libraries"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** A library is reusable code you import instead of writing yourself. Python ships with a large **standard library** and has 500,000+ packages on PyPI (install with `pip install name`).\n\n| Area | Libraries |\n|---|---|\n| Built in | `os`, `pathlib`, `json`, `csv`, `datetime`, `re`, `collections`, `itertools`, `random`, `math`, `sqlite3` |\n| Data science | NumPy, Pandas, SciPy, Matplotlib, Seaborn, Plotly |\n| Machine learning | scikit-learn, PyTorch, TensorFlow, XGBoost |\n| Web | Flask, Django, FastAPI, requests |\n| Automation / scraping | BeautifulSoup, Selenium, Playwright, openpyxl |\n| Testing | pytest, unittest |\n| Desktop / games | Tkinter, PyQt, Pygame |\n\n```python\nimport json, random\nfrom collections import Counter\nprint(Counter(\"banana\").most_common(1))\nprint(json.dumps({\"ok\": True}))\n```\n**Output**\n```text\n[('a', 3)]\n{\"ok\": true}\n```\nAsk me about any one of them, e.g. \"What is Pandas?\" or \"Explain Flask vs Django\"."
+  }
+]

@@ -1,0 +1,140 @@
+[
+  {
+    "id": "oop-overview",
+    "topic": "Object-Oriented Programming",
+    "title": "Object-Oriented Programming (Classes and Objects)",
+    "questions": [
+      "Teach me Object-Oriented Programming",
+      "What is OOP in Python?",
+      "What are classes and objects?"
+    ],
+    "keywords": [
+      "oop",
+      "class",
+      "object",
+      "self",
+      "__init__",
+      "constructor",
+      "object oriented"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** OOP organises code into **classes** (blueprints) that create **objects** (instances) bundling data (attributes) and behaviour (methods).\n\n```python\nclass Dog:\n    species = \"Canis familiaris\"        # class attribute (shared)\n\n    def __init__(self, name, age):      # constructor\n        self.name = name                # instance attributes\n        self.age = age\n\n    def speak(self):\n        return f\"{self.name} says Woof\"\n\nrex = Dog(\"Rex\", 3)\nprint(rex.speak(), rex.species)\n```\n**Output**\n```text\nRex says Woof Canis familiaris\n```\n**The four pillars:** encapsulation, inheritance, polymorphism and abstraction (each has its own topic here).\n\n`self` is the object the method is called on. Python passes it automatically."
+  },
+  {
+    "id": "inheritance",
+    "topic": "Object-Oriented Programming",
+    "title": "Inheritance",
+    "questions": [
+      "Explain inheritance with an example",
+      "What is inheritance in Python?",
+      "What is super() and multiple inheritance?"
+    ],
+    "keywords": [
+      "inheritance",
+      "super()",
+      "parent class",
+      "child class",
+      "method resolution order",
+      "MRO",
+      "multiple inheritance"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** Inheritance lets a child class reuse and extend the attributes and methods of a parent class.\n\n```python\nclass Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return \"...\"\n\nclass Cat(Animal):                      # Cat inherits from Animal\n    def __init__(self, name, indoor):\n        super().__init__(name)          # call the parent constructor\n        self.indoor = indoor\n    def speak(self):                    # override\n        return f\"{self.name} says Meow\"\n\nc = Cat(\"Misty\", True)\nprint(c.speak(), isinstance(c, Animal))\n```\n**Output**\n```text\nMisty says Meow True\n```\nPython supports multiple inheritance (`class C(A, B)`). It resolves methods using the **MRO**, viewable with `C.__mro__`. Prefer composition (\"has a\") when \"is a\" doesn't fit."
+  },
+  {
+    "id": "polymorphism",
+    "topic": "Object-Oriented Programming",
+    "title": "Polymorphism",
+    "questions": [
+      "What is polymorphism in Python?",
+      "Explain method overriding and duck typing",
+      "Give an example of polymorphism"
+    ],
+    "keywords": [
+      "polymorphism",
+      "method overriding",
+      "duck typing",
+      "operator overloading"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** Polymorphism means one interface, many forms. The same call works on different types, each behaving in its own way.\n\n```python\nclass Circle:\n    def __init__(self, r): self.r = r\n    def area(self): return 3.14159 * self.r ** 2\n\nclass Square:\n    def __init__(self, s): self.s = s\n    def area(self): return self.s ** 2\n\nfor shape in (Circle(1), Square(2)):    # duck typing: no common parent needed\n    print(type(shape).__name__, round(shape.area(), 2))\n```\n**Output**\n```text\nCircle 3.14\nSquare 4\n```\nPython achieves it through method overriding, **duck typing** (\"if it has an `area()` it works\") and operator overloading (`__add__`, `__eq__`, ...)."
+  },
+  {
+    "id": "encapsulation",
+    "topic": "Object-Oriented Programming",
+    "title": "Encapsulation",
+    "questions": [
+      "What is encapsulation in Python?",
+      "How do private variables work in Python?",
+      "What is @property?"
+    ],
+    "keywords": [
+      "encapsulation",
+      "private",
+      "name mangling",
+      "property",
+      "getter setter",
+      "data hiding"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** Encapsulation bundles data with the methods that use it and controls access to that data.\n\nPython uses conventions rather than strict locks:\n- `name` public\n- `_name` \"internal, please don't touch\"\n- `__name` name-mangled (becomes `_Class__name`) to avoid accidental overrides\n\n```python\nclass Account:\n    def __init__(self, balance):\n        self._balance = balance\n\n    @property\n    def balance(self):                 # read-only access\n        return self._balance\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"Amount must be positive\")\n        self._balance += amount\n\nacc = Account(100)\nacc.deposit(50)\nprint(acc.balance)\n```\n**Output**\n```text\n150\n```\n`@property` lets you add validation later without changing how callers use the attribute."
+  },
+  {
+    "id": "abstraction",
+    "topic": "Object-Oriented Programming",
+    "title": "Abstraction and Abstract Base Classes",
+    "questions": [
+      "What is abstraction in Python?",
+      "How do abstract classes work?",
+      "What is ABC and abstractmethod?"
+    ],
+    "keywords": [
+      "abstraction",
+      "abstract class",
+      "ABC",
+      "abstractmethod",
+      "interface"
+    ],
+    "level": "intermediate",
+    "answer": "**Definition:** Abstraction hides details and exposes only what is needed. In Python, abstract base classes (`abc` module) define methods that subclasses *must* implement.\n\n```python\nfrom abc import ABC, abstractmethod\n\nclass Payment(ABC):\n    @abstractmethod\n    def pay(self, amount): ...\n\nclass UPI(Payment):\n    def pay(self, amount):\n        return f\"Paid {amount} via UPI\"\n\nprint(UPI().pay(500))\n# Payment()  -> TypeError: Can't instantiate abstract class\n```\n**Output**\n```text\nPaid 500 via UPI\n```\nUse it to guarantee that every subclass offers the same methods."
+  },
+  {
+    "id": "dunder-methods",
+    "topic": "Object-Oriented Programming",
+    "title": "Magic (Dunder) Methods",
+    "questions": [
+      "What are dunder methods in Python?",
+      "Explain __str__ and __repr__",
+      "What are magic methods?"
+    ],
+    "keywords": [
+      "dunder",
+      "magic methods",
+      "__str__",
+      "__repr__",
+      "__len__",
+      "__eq__",
+      "__add__"
+    ],
+    "level": "intermediate",
+    "answer": "**Definition:** Dunder (\"double underscore\") methods let your classes work with Python's built-in syntax.\n\n| Method | Triggered by |\n|---|---|\n| `__init__` | `Class(...)` |\n| `__str__` | `print(obj)`, `str(obj)` (for users) |\n| `__repr__` | debugging output (for developers) |\n| `__len__` | `len(obj)` |\n| `__eq__` | `a == b` |\n| `__add__` | `a + b` |\n| `__getitem__` | `obj[i]` |\n\n```python\nclass Vec:\n    def __init__(self, x, y): self.x, self.y = x, y\n    def __add__(self, o): return Vec(self.x + o.x, self.y + o.y)\n    def __repr__(self): return f\"Vec({self.x}, {self.y})\"\n\nprint(Vec(1, 2) + Vec(3, 4))\n```\n**Output**\n```text\nVec(4, 6)\n```"
+  },
+  {
+    "id": "dataclasses",
+    "topic": "Object-Oriented Programming",
+    "title": "Dataclasses",
+    "questions": [
+      "What is a dataclass in Python?",
+      "How do I use @dataclass?",
+      "Dataclass vs normal class"
+    ],
+    "keywords": [
+      "dataclass",
+      "@dataclass",
+      "dataclasses module",
+      "frozen"
+    ],
+    "level": "intermediate",
+    "answer": "**Definition:** `@dataclass` automatically writes `__init__`, `__repr__` and `__eq__` for classes that mainly store data.\n\n```python\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass Student:\n    name: str\n    marks: list = field(default_factory=list)   # safe mutable default\n    passed: bool = False\n\ns = Student(\"Asha\", [80, 90])\nprint(s)\nprint(s == Student(\"Asha\", [80, 90]))\n```\n**Output**\n```text\nStudent(name='Asha', marks=[80, 90], passed=False)\nTrue\n```\nAdd `frozen=True` for immutable objects and `order=True` for sorting support."
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "id": "data-science-workflow",
+    "topic": "Data Science and Machine Learning",
+    "title": "Data Science Workflow with Python",
+    "questions": [
+      "What is data science in Python?",
+      "What are the steps in a data science project?",
+      "Which Python libraries are used for data science?"
+    ],
+    "keywords": [
+      "data science",
+      "data analysis",
+      "workflow",
+      "eda",
+      "jupyter"
+    ],
+    "level": "beginner",
+    "answer": "**Typical workflow**\n1. **Define the question.** What do you want to know or predict?\n2. **Collect data.** CSV files, databases, APIs.\n3. **Clean data.** Missing values, duplicates, wrong types.\n4. **Explore (EDA).** Summaries and charts.\n5. **Model.** Statistics or machine learning.\n6. **Evaluate and communicate.** Metrics, charts, a report.\n\n**Core libraries:** NumPy (arrays), Pandas (tables), Matplotlib / Seaborn / Plotly (charts), SciPy and statsmodels (statistics), scikit-learn (machine learning), Jupyter (interactive notebooks).\n\n```python\nimport pandas as pd\ndf = pd.read_csv(\"sales.csv\")\nprint(df.describe())\nprint(df.isna().sum())\n```"
+  },
+  {
+    "id": "machine-learning-sklearn",
+    "topic": "Data Science and Machine Learning",
+    "title": "Machine Learning with scikit-learn",
+    "questions": [
+      "How do I do machine learning in Python?",
+      "What is scikit-learn?",
+      "Show a simple machine learning example"
+    ],
+    "keywords": [
+      "machine learning",
+      "scikit-learn",
+      "sklearn",
+      "classification",
+      "regression",
+      "model",
+      "fit predict"
+    ],
+    "level": "intermediate",
+    "answer": "**Definition:** scikit-learn offers ready-made machine learning algorithms with one simple pattern: `fit()` to learn and `predict()` to use.\n\n```python\nfrom sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\nmodel = RandomForestClassifier(random_state=42)\nmodel.fit(X_train, y_train)\nprint(accuracy_score(y_test, model.predict(X_test)))\n```\n**Output** (about)\n```text\n1.0\n```\n**Types:** supervised (labelled data: classification, regression), unsupervised (clustering, dimensionality reduction). For deep learning use PyTorch or TensorFlow."
+  },
+  {
+    "id": "overfitting-train-test",
+    "topic": "Data Science and Machine Learning",
+    "title": "Overfitting and Train/Test Split",
+    "questions": [
+      "What is overfitting?",
+      "Why do we split data into train and test sets?",
+      "What is cross-validation?"
+    ],
+    "keywords": [
+      "overfitting",
+      "underfitting",
+      "train test split",
+      "cross validation",
+      "generalization"
+    ],
+    "level": "intermediate",
+    "answer": "**Overfitting:** the model memorises the training data (including noise) and performs badly on new data. **Underfitting:** the model is too simple to learn the pattern.\n\n**Train/test split:** you train on one part of the data and measure performance on a part the model has never seen. That estimates real-world performance.\n\n```python\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.datasets import load_iris\n\nX, y = load_iris(return_X_y=True)\nscores = cross_val_score(LogisticRegression(max_iter=500), X, y, cv=5)\nprint(scores.mean())\n```\n**Signs of overfitting:** very high training score but much lower test score.\n**Fixes:** more data, simpler model, regularisation, cross-validation, early stopping."
+  },
+  {
+    "id": "data-cleaning-pandas",
+    "topic": "Data Science and Machine Learning",
+    "title": "Data Cleaning with Pandas",
+    "questions": [
+      "How do I clean data in Pandas?",
+      "How do I handle missing values?",
+      "How do I remove duplicates in a DataFrame?"
+    ],
+    "keywords": [
+      "data cleaning",
+      "missing values",
+      "dropna",
+      "fillna",
+      "drop_duplicates",
+      "NaN"
+    ],
+    "level": "beginner",
+    "answer": "```python\nimport pandas as pd\ndf = pd.DataFrame({\"name\": [\"A\", \"B\", \"B\", None], \"age\": [25, None, None, 40]})\n\nprint(df.isna().sum())                       # count missing values\ndf = df.drop_duplicates()                    # remove duplicate rows\ndf[\"age\"] = df[\"age\"].fillna(df[\"age\"].median())   # fill missing numbers\ndf = df.dropna(subset=[\"name\"])              # drop rows missing a name\ndf[\"age\"] = df[\"age\"].astype(int)            # fix types\nprint(df)\n```\n**Output**\n```text\n  name  age\n0    A   25\n1    B   32\n```\nCheck your data first (`df.info()`, `df.describe()`), decide whether to drop or fill each gap, and keep the original file untouched."
+  }
+]

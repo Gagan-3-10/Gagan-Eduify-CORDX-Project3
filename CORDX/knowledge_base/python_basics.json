@@ -1,0 +1,323 @@
+[
+  {
+    "id": "what-is-python",
+    "topic": "Python Basics",
+    "title": "What is Python?",
+    "questions": [
+      "What is Python?",
+      "Tell me about Python programming language",
+      "Why should I learn Python?"
+    ],
+    "keywords": [
+      "python language",
+      "interpreted language",
+      "python features"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** Python is a high-level, interpreted, general-purpose programming language known for readable code.\n\n**Key features**\n- Simple, English-like syntax that uses indentation instead of braces\n- Dynamically typed: you don't declare variable types\n- Huge standard library and ecosystem (web, data science, AI, automation)\n- Works on Windows, macOS and Linux\n\n**Example**\n```python\nname = \"CORDX\"\nprint(f\"Hello, {name}!\")\n```\n**Output**\n```text\nHello, CORDX!\n```\n**Real-world use:** web back ends (Instagram uses Django), data analysis, machine learning, scripting and automation."
+  },
+  {
+    "id": "variables-datatypes",
+    "topic": "Python Basics",
+    "title": "Variables and Data Types",
+    "questions": [
+      "What are variables and data types in Python?",
+      "Explain Python data types",
+      "How do I declare a variable in Python?"
+    ],
+    "keywords": [
+      "int float str bool",
+      "dynamic typing",
+      "type()",
+      "variable"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** A variable is a name that refers to a value. Python figures out the type from the value (dynamic typing).\n\n**Built-in types**\n| Type | Example | Notes |\n|---|---|---|\n| `int` | `42` | Any size |\n| `float` | `3.14` | Decimal numbers |\n| `str` | `\"hi\"` | Text, immutable |\n| `bool` | `True` | `True` / `False` |\n| `list` | `[1, 2]` | Ordered, mutable |\n| `tuple` | `(1, 2)` | Ordered, immutable |\n| `set` | `{1, 2}` | Unique items |\n| `dict` | `{\"a\": 1}` | Key-value pairs |\n| `NoneType` | `None` | \"No value\" |\n\n**Example**\n```python\nage = 25            # int\nprice = 9.99        # float\nname = \"Asha\"       # str\nprint(type(age), type(name))\nage = \"twenty\"      # allowed: the name can point to a new type\n```\n**Output**\n```text\n<class 'int'> <class 'str'>\n```\nUse `int(\"5\")`, `str(5)`, `float(\"1.5\")` to convert between types."
+  },
+  {
+    "id": "list-vs-tuple",
+    "topic": "Python Basics",
+    "title": "List vs Tuple",
+    "questions": [
+      "What is the difference between a list and a tuple?",
+      "List vs tuple in Python",
+      "When should I use a tuple instead of a list?"
+    ],
+    "keywords": [
+      "list tuple difference",
+      "mutable immutable",
+      "tuples"
+    ],
+    "level": "beginner",
+    "answer": "**Short answer:** lists can be changed (mutable). Tuples cannot (immutable).\n\n| | List | Tuple |\n|---|---|---|\n| Syntax | `[1, 2, 3]` | `(1, 2, 3)` |\n| Mutable | Yes | No |\n| Speed / memory | Slightly slower, more memory | Faster, smaller |\n| Hashable (usable as dict key) | No | Yes, if items are hashable |\n| Typical use | Collection that changes | Fixed records, coordinates, return values |\n\n**Example**\n```python\nnums = [1, 2, 3]\nnums.append(4)         # fine\npoint = (10, 20)\n# point[0] = 5         # TypeError: 'tuple' object does not support item assignment\nx, y = point           # unpacking\nprint(nums, x, y)\n```\n**Output**\n```text\n[1, 2, 3, 4] 10 20\n```\nUse a tuple when the data should not change; use a list when you need to add, remove or sort items."
+  },
+  {
+    "id": "equality-vs-identity",
+    "topic": "Python Basics",
+    "title": "== vs is",
+    "questions": [
+      "What is the difference between == and is?",
+      "== vs is in Python",
+      "When to use is instead of =="
+    ],
+    "keywords": [
+      "==",
+      "is operator",
+      "identity operator",
+      "equality operator",
+      "is vs =="
+    ],
+    "level": "beginner",
+    "answer": "**Short answer:** `==` checks whether two values are *equal*. `is` checks whether two names point to the *same object* in memory.\n\n**Example**\n```python\na = [1, 2, 3]\nb = [1, 2, 3]\nc = a\nprint(a == b)   # same contents\nprint(a is b)   # different objects\nprint(a is c)   # same object\nprint(id(a) == id(c))\n```\n**Output**\n```text\nTrue\nFalse\nTrue\nTrue\n```\n**Rules of thumb**\n- Compare values with `==`.\n- Use `is` only for singletons: `x is None`, `x is True`.\n- Don't use `is` with numbers or strings. Small ints and some strings are cached, so results can surprise you. Python even warns about `x is 5`."
+  },
+  {
+    "id": "loops",
+    "topic": "Python Basics",
+    "title": "Loops: for and while",
+    "questions": [
+      "How do loops work in Python?",
+      "Explain for loop and while loop",
+      "What is the difference between break and continue?"
+    ],
+    "keywords": [
+      "for loop",
+      "while loop",
+      "break",
+      "continue",
+      "range",
+      "enumerate"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** Loops repeat a block of code.\n\n**for loop:** goes through each item of a sequence.\n```python\nfor i in range(3):          # 0, 1, 2\n    print(i)\n\nfor index, fruit in enumerate([\"apple\", \"kiwi\"], start=1):\n    print(index, fruit)\n```\n**while loop:** repeats while a condition is true.\n```python\ncount = 3\nwhile count > 0:\n    print(count)\n    count -= 1\n```\n**Control keywords**\n- `break` stops the loop immediately.\n- `continue` skips to the next iteration.\n- `else` on a loop runs only if the loop was *not* ended by `break`.\n\n**Output of the first example**\n```text\n0\n1\n2\n```\nPrefer `for` when you know what you are looping over, and `while` when you loop until something happens."
+  },
+  {
+    "id": "conditionals",
+    "topic": "Python Basics",
+    "title": "Conditional Statements",
+    "questions": [
+      "How do if else statements work in Python?",
+      "Explain conditional statements",
+      "What is elif?"
+    ],
+    "keywords": [
+      "if else",
+      "elif",
+      "ternary",
+      "conditional expression",
+      "match case"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** Conditionals run code only when a condition is true.\n\n```python\nscore = 72\nif score >= 90:\n    grade = \"A\"\nelif score >= 60:\n    grade = \"B\"\nelse:\n    grade = \"C\"\nprint(grade)\n\n# one-line version (conditional expression)\nlabel = \"pass\" if score >= 40 else \"fail\"\n```\n**Output**\n```text\nB\n```\n- Python checks conditions top to bottom and runs the first true branch.\n- Empty values (`0`, `\"\"`, `[]`, `None`) count as `False`.\n- Python 3.10+ also has `match` / `case` for pattern matching."
+  },
+  {
+    "id": "strings",
+    "topic": "Python Basics",
+    "title": "Strings and f-strings",
+    "questions": [
+      "How do strings work in Python?",
+      "Explain string methods",
+      "What are f-strings?"
+    ],
+    "keywords": [
+      "string methods",
+      "f-string",
+      "slicing",
+      "split join",
+      "format"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** A string is an immutable sequence of characters.\n\n```python\ns = \"Hello, Python\"\nprint(s[0], s[-1])        # indexing\nprint(s[7:])              # slicing -> Python\nprint(s.upper(), s.lower())\nprint(s.replace(\"Hello\", \"Hi\"))\nprint(\"a,b,c\".split(\",\"))     # ['a', 'b', 'c']\nprint(\"-\".join([\"x\", \"y\"]))   # x-y\nname, n = \"Asha\", 3\nprint(f\"{name} has {n * 2} points\")   # f-string\n```\n**Output**\n```text\nH n\nPython\nHELLO, PYTHON hello, python\nHi, Python\n['a', 'b', 'c']\nx-y\nAsha has 6 points\n```\nStrings can't be changed in place. Methods like `.replace()` return a *new* string."
+  },
+  {
+    "id": "dictionaries",
+    "topic": "Python Basics",
+    "title": "Dictionaries",
+    "questions": [
+      "What is a dictionary in Python?",
+      "How do dictionaries work?",
+      "Explain dict methods"
+    ],
+    "keywords": [
+      "dict",
+      "key value",
+      "get()",
+      "items()",
+      "hash map"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** A dictionary stores key-value pairs with fast lookup by key (a hash map). Keys must be hashable and unique. Insertion order is preserved.\n\n```python\nuser = {\"name\": \"Asha\", \"age\": 30}\nuser[\"city\"] = \"Pune\"            # add\nprint(user.get(\"email\", \"n/a\"))  # safe lookup with default\nfor key, value in user.items():\n    print(key, \"->\", value)\ndel user[\"age\"]\nsquares = {n: n * n for n in range(4)}   # dict comprehension\nprint(squares)\n```\n**Output**\n```text\nn/a\nname -> Asha\nage -> 30\ncity -> Pune\n{0: 0, 1: 1, 2: 4, 3: 9}\n```\nUse `d[key]` when a missing key is a bug (raises `KeyError`) and `d.get(key)` when it is normal."
+  },
+  {
+    "id": "sets",
+    "topic": "Python Basics",
+    "title": "Sets",
+    "questions": [
+      "What is a set in Python?",
+      "Explain set operations",
+      "How do I remove duplicates from a list?"
+    ],
+    "keywords": [
+      "set",
+      "union",
+      "intersection",
+      "remove duplicates",
+      "unique items"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** A set is an unordered collection of unique, hashable items.\n\n```python\na, b = {1, 2, 3}, {3, 4}\nprint(a | b)    # union\nprint(a & b)    # intersection\nprint(a - b)    # difference\nprint(a ^ b)    # symmetric difference\nitems = [3, 1, 3, 2, 1]\nprint(list(set(items)))              # remove duplicates (order not kept)\nprint(list(dict.fromkeys(items)))    # remove duplicates, keep order\n```\n**Output**\n```text\n{1, 2, 3, 4}\n{3}\n{1, 2}\n{1, 2, 4}\n[1, 2, 3]\n[3, 1, 2]\n```\nMembership tests (`x in my_set`) are very fast, on average O(1)."
+  },
+  {
+    "id": "functions",
+    "topic": "Python Basics",
+    "title": "Functions, *args and **kwargs",
+    "questions": [
+      "How do functions work in Python?",
+      "What are *args and **kwargs?",
+      "Explain default arguments and return values"
+    ],
+    "keywords": [
+      "def",
+      "*args",
+      "**kwargs",
+      "default arguments",
+      "return",
+      "parameters"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** A function is a reusable block of code defined with `def`.\n\n```python\ndef greet(name, greeting=\"Hello\"):     # default argument\n    return f\"{greeting}, {name}!\"\n\ndef total(*args, **kwargs):            # any number of arguments\n    print(args, kwargs)\n    return sum(args)\n\nprint(greet(\"Asha\"))\nprint(greet(\"Ravi\", greeting=\"Namaste\"))\nprint(total(1, 2, 3, unit=\"kg\"))\n```\n**Output**\n```text\nHello, Asha!\nNamaste, Ravi!\n(1, 2, 3) {'unit': 'kg'}\n6\n```\n- `*args` collects extra positional arguments into a tuple.\n- `**kwargs` collects extra keyword arguments into a dict.\n- A function without `return` returns `None`.\n- Never use a mutable default like `def f(x=[])`. See \"Mutable default argument bug\"."
+  },
+  {
+    "id": "lambda",
+    "topic": "Python Basics",
+    "title": "Lambda Functions",
+    "questions": [
+      "What is a lambda function in Python?",
+      "Explain lambda with example",
+      "How do map, filter and sorted use lambda?"
+    ],
+    "keywords": [
+      "lambda",
+      "anonymous function",
+      "map filter",
+      "sorted key"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** A lambda is a small anonymous function written as one expression: `lambda arguments: expression`.\n\n```python\nsquare = lambda x: x * x\nprint(square(5))\n\nwords = [\"pear\", \"fig\", \"banana\"]\nprint(sorted(words, key=lambda w: len(w)))\nprint(list(map(lambda n: n * 2, [1, 2, 3])))\nprint(list(filter(lambda n: n % 2 == 0, range(6))))\n```\n**Output**\n```text\n25\n['fig', 'pear', 'banana']\n[2, 4, 6]\n[0, 2, 4]\n```\nUse lambdas for short throwaway functions. For anything longer, write a normal `def`. It is easier to read and debug."
+  },
+  {
+    "id": "recursion",
+    "topic": "Python Basics",
+    "title": "Recursion",
+    "questions": [
+      "What is recursion in Python?",
+      "Explain recursion with an example",
+      "What is a base case?"
+    ],
+    "keywords": [
+      "recursion",
+      "base case",
+      "recursive function",
+      "recursion limit"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** Recursion is when a function calls itself to solve a smaller version of the same problem.\n\nEvery recursive function needs a **base case** (when to stop) and a **recursive case** (a step toward the base case).\n\n```python\ndef countdown(n):\n    if n == 0:            # base case\n        print(\"Go!\")\n        return\n    print(n)\n    countdown(n - 1)      # recursive case\n\ncountdown(3)\n```\n**Output**\n```text\n3\n2\n1\nGo!\n```\nPython limits recursion depth (about 1000 by default, `sys.getrecursionlimit()`). For very deep problems, use a loop."
+  },
+  {
+    "id": "file-handling",
+    "topic": "Python Basics",
+    "title": "File Handling",
+    "questions": [
+      "How does file handling work in Python?",
+      "How do I read and write a file in Python?",
+      "What does with open do?"
+    ],
+    "keywords": [
+      "open()",
+      "read file",
+      "write file",
+      "with open",
+      "pathlib",
+      "csv",
+      "json file"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** Python reads and writes files with `open()`. Use `with` so the file is always closed, even if an error happens.\n\n```python\n# write\nwith open(\"notes.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"line 1\\nline 2\\n\")\n\n# read all\nwith open(\"notes.txt\", encoding=\"utf-8\") as f:\n    print(f.read())\n\n# read line by line (memory friendly)\nwith open(\"notes.txt\", encoding=\"utf-8\") as f:\n    for line in f:\n        print(line.strip())\n```\n**Modes:** `\"r\"` read, `\"w\"` write (erases), `\"a\"` append, `\"b\"` binary (add to the others, e.g. `\"rb\"`).\n\nFor paths use `pathlib.Path(\"folder\") / \"file.txt\"`. For structured data use the `json` and `csv` modules."
+  },
+  {
+    "id": "exception-handling",
+    "topic": "Python Basics",
+    "title": "Exception Handling",
+    "questions": [
+      "How does exception handling work in Python?",
+      "Explain try except finally",
+      "How do I raise an exception?"
+    ],
+    "keywords": [
+      "try except",
+      "finally",
+      "raise",
+      "custom exception",
+      "error handling"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** Exception handling lets your program react to errors instead of crashing.\n\n```python\ndef divide(a, b):\n    try:\n        result = a / b\n    except ZeroDivisionError:\n        print(\"Cannot divide by zero\")\n        return None\n    except TypeError as e:\n        print(\"Bad types:\", e)\n        return None\n    else:\n        return result          # runs only if no exception\n    finally:\n        print(\"done\")          # always runs\n\nprint(divide(10, 2))\nprint(divide(1, 0))\n```\n**Output**\n```text\ndone\n5.0\nCannot divide by zero\ndone\nNone\n```\n- Catch specific exceptions, not a bare `except:`.\n- `raise ValueError(\"message\")` signals your own error.\n- Create custom errors with `class MyError(Exception): pass`."
+  },
+  {
+    "id": "modules-packages",
+    "topic": "Python Basics",
+    "title": "Modules, Packages and Virtual Environments",
+    "questions": [
+      "What are modules and packages in Python?",
+      "How do I use pip and virtual environments?",
+      "How do I install a Python package?"
+    ],
+    "keywords": [
+      "import",
+      "pip install",
+      "venv",
+      "virtual environment",
+      "requirements.txt",
+      "module",
+      "package"
+    ],
+    "level": "beginner",
+    "answer": "**Module:** a `.py` file you can import. **Package:** a folder of modules (with an `__init__.py`).\n\n```python\nimport math\nfrom datetime import date\nprint(math.sqrt(16), date.today().year)\n```\n**Virtual environments** keep each project's libraries separate.\n```bash\npython -m venv .venv\n# Windows:        .venv\\Scripts\\activate\n# macOS / Linux:  source .venv/bin/activate\npip install requests\npip freeze > requirements.txt\npip install -r requirements.txt\n```\nAlways create a virtual environment per project so versions don't clash."
+  },
+  {
+    "id": "list-comprehension",
+    "topic": "Python Basics",
+    "title": "List Comprehension",
+    "questions": [
+      "Explain list comprehension",
+      "What is list comprehension in Python?",
+      "How do I write a comprehension with a condition?"
+    ],
+    "keywords": [
+      "list comprehension",
+      "comprehension",
+      "dict comprehension",
+      "set comprehension"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** A list comprehension builds a list in one readable line: `[expression for item in iterable if condition]`.\n\n```python\nsquares = [n * n for n in range(6)]\nevens = [n for n in range(10) if n % 2 == 0]\nlabels = [\"even\" if n % 2 == 0 else \"odd\" for n in range(3)]\npairs = [(x, y) for x in (1, 2) for y in \"ab\"]\nprint(squares, evens, labels, pairs)\n```\n**Output**\n```text\n[0, 1, 4, 9, 16, 25] [0, 2, 4, 6, 8] ['even', 'odd', 'even'] [(1, 'a'), (1, 'b'), (2, 'a'), (2, 'b')]\n```\nIt's usually faster and cleaner than a loop with `.append()`. If it gets complicated, use a normal loop. The same idea works for sets `{...}` and dicts `{k: v ...}`."
+  },
+  {
+    "id": "regex",
+    "topic": "Python Basics",
+    "title": "Regular Expressions",
+    "questions": [
+      "What are regular expressions in Python?",
+      "How do I use the re module?",
+      "How do I validate an email with regex?"
+    ],
+    "keywords": [
+      "regex",
+      "re module",
+      "re.search",
+      "re.findall",
+      "pattern matching"
+    ],
+    "level": "beginner",
+    "answer": "**Definition:** A regular expression is a pattern for searching and matching text. Python provides it in the `re` module.\n\n```python\nimport re\ntext = \"Call 98765-43210 or 91234-56789\"\nprint(re.findall(r\"\\d{5}-\\d{5}\", text))\nm = re.search(r\"(\\w+)@(\\w+)\\.com\", \"mail asha@example.com now\")\nprint(m.group(1), m.group(2))\nprint(re.sub(r\"\\s+\", \" \", \"too    many   spaces\"))\n```\n**Output**\n```text\n['98765-43210', '91234-56789']\nasha example\ntoo many spaces\n```\nCommon pieces: `\\d` digit, `\\w` word character, `\\s` space, `+` one or more, `*` zero or more, `?` optional, `()` group. Always write patterns as raw strings (`r\"...\"`)."
+  }
+]
